@@ -14,6 +14,7 @@ export type ContactState =
   | { status: "error"; values: Partial<Record<ContactField, string>> };
 
 const MIN_ELAPSED_MS = 1500;
+const HUMAN_PACE_MS = 5000;
 
 function clean(value: FormDataEntryValue | null, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -35,12 +36,19 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
 
   // Spam traps. The honeypot is hidden from people. elapsed_ms is measured
   // in the browser with performance.now(), so clock drift cannot drop a lead.
-  const honeypot = clean(formData.get("company_website"), 200);
+  // A filled honeypot alone never drops a lead: autofill can fill it for a real
+  // person. Only a filled honeypot on a form completed faster than a person could
+  // type is dropped. Otherwise the lead is delivered with a warning in the subject.
+  const honeypot = clean(formData.get("bsp_trap"), 200);
   const elapsed = Number(formData.get("elapsed_ms") ?? 0);
-  if (honeypot || (Number.isFinite(elapsed) && elapsed > 0 && elapsed < MIN_ELAPSED_MS)) {
+  const tooFast = Number.isFinite(elapsed) && elapsed > 0 && elapsed < MIN_ELAPSED_MS;
+  const humanPace = Number.isFinite(elapsed) && elapsed >= HUMAN_PACE_MS;
+  if (tooFast || (honeypot && !humanPace)) {
     console.warn("[contact] dropped as spam", { honeypot: Boolean(honeypot), elapsed });
     return { status: "sent", name: values.name };
   }
+  const suspect = Boolean(honeypot);
+  if (suspect) console.warn("[contact] honeypot filled at human pace, delivering with a flag", { elapsed });
 
   const errors: Partial<Record<ContactField, string>> = {};
   if (values.name.length < 2) errors.name = "Please enter your name.";
@@ -62,7 +70,7 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
 
   const to = process.env.LEAD_TO_EMAIL || business.email;
   const from = process.env.LEAD_FROM_EMAIL || "Brett Sabol Website <onboarding@resend.dev>";
-  const subject = `Website request: ${values.service || "General"} from ${values.name}`;
+  const subject = `${suspect ? "[Check: possible spam] " : ""}Website request: ${values.service || "General"} from ${values.name}`;
 
   const rows: [string, string][] = [
     ["Name", values.name],

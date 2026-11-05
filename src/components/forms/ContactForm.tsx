@@ -226,10 +226,22 @@ export function ContactForm({ defaultService = "", connected = true }: { default
         {errorText("message")}
       </div>
 
-      {/* Spam traps: hidden from people, ignored by assistive tech. */}
+      {/* Spam trap: hidden from people, ignored by assistive tech. The name and label
+          are deliberately meaningless so browser autofill and password managers
+          never fill it (a "Company website" label was being autofilled by Chrome). */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="cf-company-website">Company website</label>
-        <input id="cf-company-website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="cf-bsp-trap">Leave this empty</label>
+        <input
+          id="cf-bsp-trap"
+          name="bsp_trap"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          data-1p-ignore
+          data-lpignore="true"
+          data-bwignore
+          data-form-type="other"
+        />
       </div>
       <input ref={elapsedRef} type="hidden" name="elapsed_ms" defaultValue="0" />
 
