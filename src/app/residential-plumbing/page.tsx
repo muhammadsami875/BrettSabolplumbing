@@ -7,7 +7,7 @@ import { faqSchema, serviceSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { PhotoFrame } from "@/components/sections/PhotoFrame";
-import { CheckList, RelatedServices, ServiceRows } from "@/components/sections/Lists";
+import { CheckList, RelatedServices, ServiceRows, SpokeLinks } from "@/components/sections/Lists";
 import { QuoteBlock } from "@/components/sections/QuoteBlock";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -217,6 +217,8 @@ export default function ResidentialPlumbingPage() {
           </div>
         </div>
       </section>
+
+      <SpokeLinks hub={PATH} title="Specific plumbing problems at home" intro="Emergencies, burst pipes, hidden leaks and toilets each have their own page with what to do first and how we fix it." />
 
       <CtaBand
         title="Plumbing problem at home? Talk to a Master Plumber."

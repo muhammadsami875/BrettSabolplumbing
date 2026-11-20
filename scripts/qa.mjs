@@ -6,7 +6,9 @@
 const BASE = process.argv[2] || "http://localhost:3218";
 const CANONICAL_HOST = "https://www.brettsabolplumbing.com";
 
-const routes = [
+// Core pages that must always exist, plus every URL the sitemap lists
+// (service pages, town pages and blog posts added later).
+const core = [
   "/",
   "/about",
   "/residential-plumbing",
@@ -23,7 +25,13 @@ const routes = [
   "/contact",
   "/privacy-policy",
   "/terms",
+  "/blog",
 ];
+const sitemapXml = await (await fetch(BASE + "/sitemap.xml")).text();
+const fromSitemap = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(CANONICAL_HOST, "") || "/");
+const routes = [...new Set([...core, ...fromSitemap])];
+// Minimum words in <main>: blog posts are long-form, service and town pages are substantial.
+const minWords = (path) => (path.startsWith("/blog/") ? 1000 : path === "/privacy-policy" || path === "/terms" || path === "/contact" || path === "/gallery" ? 0 : 600);
 
 const failures = [];
 const warn = [];
@@ -93,6 +101,7 @@ function copyRuleViolations(text) {
 }
 
 const titles = new Map();
+const h1Map = new Map();
 const descs = new Map();
 const internalLinks = new Set();
 
@@ -124,6 +133,11 @@ for (const path of routes) {
   if (canonical !== expected && canonical !== expected + "/") fail(`${path}: canonical ${canonical} (expected ${expected})`);
   if (!ogImage) fail(`${path}: missing og:image`);
   if (h1s.length !== 1) fail(`${path}: ${h1s.length} <h1> elements`);
+  const h1Text = visibleText(html.match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? "");
+  if (h1Map.has(h1Text)) fail(`${path}: duplicate H1 with ${h1Map.get(h1Text)}`);
+  h1Map.set(h1Text, path);
+  if (path.startsWith("/blog/") && !html.includes('"@type":"BlogPosting"')) fail(`${path}: missing BlogPosting schema`);
+  if (path !== "/" && !html.includes('"@type":"BreadcrumbList"')) fail(`${path}: missing BreadcrumbList schema`);
 
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
@@ -148,7 +162,8 @@ for (const path of routes) {
 
   const mainHtml = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
   const words = visibleText(mainHtml).split(" ").filter(Boolean).length;
-  console.log(`${String(res.status)}  ${path.padEnd(22)} words ${String(words).padStart(5)}  title ${String(title.length).padStart(2)}  desc ${String(desc.length).padStart(3)}`);
+  if (words < minWords(path)) warn.push(`${path}: only ${words} words in <main> (aim for ${minWords(path)}+)`);
+  console.log(`${String(res.status)}  ${path.padEnd(48)} words ${String(words).padStart(5)}  title ${String(title.length).padStart(2)}  desc ${String(desc.length).padStart(3)}`);
 }
 
 for (const link of internalLinks) {

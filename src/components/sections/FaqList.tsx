@@ -2,6 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { useId, useState } from "react";
+import { RichText } from "@/components/ui/RichText";
 
 export type Faq = { q: string; a: string };
 
@@ -55,7 +56,9 @@ export function FaqList({ items, defaultOpen = 0 }: { items: Faq[]; defaultOpen?
               }`}
             >
               <div className="overflow-hidden">
-                <p className="measure pb-6 pr-4 text-muted sm:pr-12">{item.a}</p>
+                <p className="measure pb-6 pr-4 text-muted sm:pr-12">
+                  <RichText text={item.a} />
+                </p>
               </div>
             </div>
           </div>

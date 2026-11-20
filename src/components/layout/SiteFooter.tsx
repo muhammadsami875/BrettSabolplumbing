@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { business, fullAddress, hours } from "@/content/business";
-import { areaLinks, companyLinks, legalLinks, serviceLinks } from "@/content/navigation";
+import { areaLinks, companyLinks, legalLinks, serviceLinks, spokeLinks, townLinks } from "@/content/navigation";
 import { Logo } from "./Logo";
 
 export function SiteFooter() {
@@ -90,6 +90,35 @@ export function SiteFooter() {
               <dd className="text-white">24 hours</dd>
             </dl>
           </div>
+        </div>
+      </div>
+
+      <div className="border-t border-white/12">
+        <div className="container-site grid gap-8 py-10 text-sm lg:grid-cols-[1.6fr_1fr] lg:gap-12">
+          <nav aria-label="Plumbing services">
+            <h2 className="font-display text-base font-bold text-white">Plumbing help by problem</h2>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+              {spokeLinks.map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href} className="inline-flex min-h-9 items-center hover:text-white hover:underline">
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Towns">
+            <h2 className="font-display text-base font-bold text-white">Towns we serve</h2>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+              {townLinks.map((t) => (
+                <li key={t.href}>
+                  <Link href={t.href} className="inline-flex min-h-9 items-center hover:text-white hover:underline">
+                    {t.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
 

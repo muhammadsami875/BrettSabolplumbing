@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MapPin } from "lucide-react";
+import { townHref } from "@/content/navigation";
 import { business, fullAddress } from "@/content/business";
 import { photos } from "@/content/photos";
 import { pageMetadata } from "@/lib/seo";
@@ -109,7 +111,13 @@ export default function BucksCountyPage() {
                   {g.towns.map((t) => (
                     <li key={t} className="flex items-center gap-2">
                       <MapPin aria-hidden className="size-3.5 shrink-0 text-brand" />
-                      {t}
+                      {townHref(t) ? (
+                        <Link href={townHref(t)!} className="font-semibold text-brand underline decoration-brand/35 underline-offset-4 hover:decoration-brand">
+                          {t}
+                        </Link>
+                      ) : (
+                        t
+                      )}
                     </li>
                   ))}
                 </ul>

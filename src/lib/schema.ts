@@ -156,7 +156,58 @@ export function faqSchema(items: { q: string; a: string }[]) {
     mainEntity: items.map((i) => ({
       "@type": "Question",
       name: i.q,
-      acceptedAnswer: { "@type": "Answer", text: i.a },
+      // Answers may hold inline [label](/path) links for the page. Schema gets plain text.
+      acceptedAnswer: { "@type": "Answer", text: i.a.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1") },
+    })),
+  };
+}
+
+/** BlogPosting for a post. The author is the business, whose Master Plumber leads the work. */
+export function blogPostingSchema(p: {
+  slug: string;
+  title: string;
+  description: string;
+  published: string;
+  updated?: string;
+  image: string;
+  section: string;
+  keywords: string;
+}) {
+  const url = `${SITE_URL}/blog/${p.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+    headline: p.title,
+    description: p.description,
+    image: [p.image.startsWith("http") ? p.image : `${SITE_URL}${p.image}`],
+    datePublished: p.published,
+    dateModified: p.updated ?? p.published,
+    articleSection: p.section,
+    keywords: p.keywords,
+    inLanguage: "en-US",
+    author: { "@id": BUSINESS_ID },
+    publisher: { "@id": BUSINESS_ID },
+    isPartOf: { "@id": `${SITE_URL}/blog#blog` },
+  };
+}
+
+export function blogSchema(posts: { slug: string; title: string; published: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${SITE_URL}/blog#blog`,
+    url: `${SITE_URL}/blog`,
+    name: `${business.shortName} plumbing and heating guides`,
+    publisher: { "@id": BUSINESS_ID },
+    inLanguage: "en-US",
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.title,
+      url: `${SITE_URL}/blog/${p.slug}`,
+      datePublished: p.published,
     })),
   };
 }

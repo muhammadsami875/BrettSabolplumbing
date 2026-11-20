@@ -7,7 +7,7 @@ import { ChevronDown, MapPin, Menu, Phone, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { business, hours, serviceAreas } from "@/content/business";
-import { areaLinks, serviceLinks } from "@/content/navigation";
+import { areaLinks, serviceLinks, spokeGroups, spokeLinks, townLinks } from "@/content/navigation";
 import { Logo } from "./Logo";
 import { serviceIcons } from "./serviceIcons";
 import { buttonClasses } from "@/components/ui/Button";
@@ -16,6 +16,7 @@ const emptySubscribe = () => () => {};
 
 const pageLinks = [
   { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];
@@ -159,7 +160,7 @@ export function SiteHeader() {
     };
   }, [drawerOpen]);
 
-  const isServicePage = serviceLinks.some((s) => s.href === pathname);
+  const isServicePage = [...serviceLinks, ...spokeLinks].some((s) => s.href === pathname);
   const isAreaPage = pathname.startsWith("/service-areas");
 
   return (
@@ -172,30 +173,56 @@ export function SiteHeader() {
         <Logo priority />
 
         <nav aria-label="Main" className="hidden items-center xl:flex">
-          <NavDropdown key={`svc-${pathname}`} label="Services" active={isServicePage} panelClassName="left-1/2 w-[42rem] -translate-x-1/2">
-              <ul className="grid grid-cols-2 gap-1 p-3">
-                {serviceLinks.map((s) => {
-                  const Icon = serviceIcons[s.href];
-                  const active = pathname === s.href;
-                  return (
-                    <li key={s.href}>
-                      <Link
-                        href={s.href}
-                        aria-current={active ? "page" : undefined}
-                        className={`group flex gap-3.5 rounded-sm p-3.5 transition-colors ${active ? "bg-brand-50" : "hover:bg-surface"}`}
-                      >
-                        <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-sm bg-brand-50 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                          {Icon ? <Icon aria-hidden className="size-5" strokeWidth={1.9} /> : null}
-                        </span>
-                        <span>
-                          <span className="block font-display font-bold text-navy">{s.label}</span>
-                          <span className="mt-0.5 block text-sm leading-snug text-muted">{s.blurb}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+          <NavDropdown key={`svc-${pathname}`} label="Services" active={isServicePage} panelClassName="left-1/2 w-[50rem] -translate-x-[40%]">
+              <div className="grid grid-cols-[1fr_1.1fr]">
+                <ul className="space-y-0.5 border-r border-line p-3">
+                  {serviceLinks.map((s) => {
+                    const Icon = serviceIcons[s.href];
+                    const active = pathname === s.href;
+                    return (
+                      <li key={s.href}>
+                        <Link
+                          href={s.href}
+                          aria-current={active ? "page" : undefined}
+                          className={`group flex items-start gap-3 rounded-sm p-3 transition-colors ${active ? "bg-brand-50" : "hover:bg-surface"}`}
+                        >
+                          <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-brand-50 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+                            {Icon ? <Icon aria-hidden className="size-[1.1rem]" strokeWidth={1.9} /> : null}
+                          </span>
+                          <span>
+                            <span className="block font-display font-bold leading-tight text-navy">{s.label}</span>
+                            <span className="mt-0.5 block text-[0.84rem] leading-snug text-muted">{s.blurb}</span>
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className="grid grid-cols-2 content-start gap-x-6 gap-y-5 p-6">
+                  {spokeGroups.map((g) => (
+                    <div key={g}>
+                      <p className="text-xs font-bold uppercase tracking-[0.12em] text-subtle">{g}</p>
+                      <ul className="mt-2 space-y-1">
+                        {spokeLinks
+                          .filter((s) => s.group === g)
+                          .map((s) => (
+                            <li key={s.href}>
+                              <Link
+                                href={s.href}
+                                aria-current={pathname === s.href ? "page" : undefined}
+                                className={`block py-1 text-[0.93rem] font-semibold leading-snug transition-colors hover:text-brand ${
+                                  pathname === s.href ? "text-brand" : "text-navy"
+                                }`}
+                              >
+                                {s.label}
+                              </Link>
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
               <div className="flex items-center justify-between gap-4 bg-navy px-6 py-3.5 text-sm text-on-navy">
                 <span>Plumbing emergency? 24-hour emergency service is available.</span>
                 <a href={business.phone.href} className="tabular font-bold text-white underline-offset-4 hover:underline">
@@ -208,21 +235,37 @@ export function SiteHeader() {
               {serviceAreas.map((a) => {
                 const href = `/service-areas/${a.id}`;
                 const active = pathname === href;
+                const towns = townLinks.filter((t) => t.county === a.id);
                 return (
-                  <li key={a.id}>
-                    <Link
-                      href={href}
-                      aria-current={active ? "page" : undefined}
-                      className={`group flex gap-3.5 rounded-sm p-3.5 transition-colors ${active ? "bg-brand-50" : "hover:bg-surface"}`}
-                    >
-                      <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-sm bg-brand-50 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                        <MapPin aria-hidden className="size-5" strokeWidth={1.9} />
-                      </span>
-                      <span>
-                        <span className="block font-display font-bold text-navy">{a.name}</span>
+                  <li key={a.id} className="flex gap-3.5 rounded-sm p-3.5">
+                    <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-sm bg-brand-50 text-brand">
+                      <MapPin aria-hidden className="size-5" strokeWidth={1.9} />
+                    </span>
+                    <span className="min-w-0">
+                      <Link
+                        href={href}
+                        aria-current={active ? "page" : undefined}
+                        className={`block font-display font-bold hover:text-brand hover:underline ${active ? "text-brand" : "text-navy"}`}
+                      >
+                        {a.name}
+                      </Link>
+                      {towns.length ? (
+                        <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-sm">
+                          {towns.map((t) => (
+                            <Link
+                              key={t.href}
+                              href={t.href}
+                              aria-current={pathname === t.href ? "page" : undefined}
+                              className={`hover:text-brand hover:underline ${pathname === t.href ? "font-semibold text-brand" : "text-muted"}`}
+                            >
+                              {t.name}
+                            </Link>
+                          ))}
+                        </span>
+                      ) : (
                         <span className="mt-0.5 block text-sm leading-snug text-muted">{a.places.slice(0, 4).join(", ")} and more</span>
-                      </span>
-                    </Link>
+                      )}
+                    </span>
                   </li>
                 );
               })}
@@ -328,6 +371,20 @@ export function SiteHeader() {
                     );
                   })}
                 </ul>
+                <p className="mb-2 mt-6 text-xs font-bold uppercase tracking-[0.14em] text-subtle">Specific help</p>
+                <ul className="grid grid-cols-2 gap-x-4 border-y border-line py-2">
+                  {spokeLinks.map((s) => (
+                    <li key={s.href}>
+                      <Link
+                        href={s.href}
+                        aria-current={pathname === s.href ? "page" : undefined}
+                        className="flex min-h-11 items-center text-[0.95rem] font-semibold leading-snug text-navy hover:text-brand"
+                      >
+                        {s.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
                 <p className="mb-2 mt-6 text-xs font-bold uppercase tracking-[0.14em] text-subtle">Service areas</p>
                 <ul className="divide-y divide-line border-y border-line">
                   {[...areaLinks, { label: "All service areas", href: "/service-areas" }].map((l) => (
@@ -339,6 +396,19 @@ export function SiteHeader() {
                       >
                         <MapPin aria-hidden className="size-5 text-brand" strokeWidth={1.9} />
                         {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="mt-2 grid grid-cols-2 gap-x-4">
+                  {townLinks.map((t) => (
+                    <li key={t.href}>
+                      <Link
+                        href={t.href}
+                        aria-current={pathname === t.href ? "page" : undefined}
+                        className="flex min-h-11 items-center text-[0.95rem] font-semibold text-muted hover:text-brand"
+                      >
+                        {t.name}
                       </Link>
                     </li>
                   ))}

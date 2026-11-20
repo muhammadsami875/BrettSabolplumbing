@@ -7,7 +7,7 @@ import { faqSchema, serviceSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { PhotoFrame } from "@/components/sections/PhotoFrame";
-import { RelatedServices, ServiceRows } from "@/components/sections/Lists";
+import { RelatedServices, ServiceRows, SpokeLinks } from "@/components/sections/Lists";
 import { QuoteBlock } from "@/components/sections/QuoteBlock";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -221,6 +221,8 @@ export default function JetDrainCleaningPage() {
           <FaqList items={faqs} />
         </div>
       </section>
+
+      <SpokeLinks hub={PATH} title="When it is a single clogged drain" intro="Not every clog needs a jetter. Here is how we handle ordinary clogs in kitchens, bathrooms and floor drains." />
 
       <CtaBand
         title="Same clog again? Get the line jetted."

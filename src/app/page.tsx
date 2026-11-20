@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { business } from "@/content/business";
+import { blogPosts, categoryName } from "@/content/blog";
 import { photos } from "@/content/photos";
 import { pageMetadata } from "@/lib/seo";
 import { faqSchema } from "@/lib/schema";
@@ -423,6 +424,35 @@ export default function HomePage() {
             <AreaColumns layout="stack" />
             <MapEmbed aspect="4 / 4" />
           </div>
+        </div>
+      </section>
+
+      {/* Guides */}
+      <section aria-labelledby="guides-title" className="section-y border-t border-line">
+        <div className="container-site">
+          <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+            <SectionHeading
+              id="guides-title"
+              title="Plumbing guides from the shop"
+              intro="Plain answers to the questions customers ask us most, written so you know what you are dealing with before you call."
+            />
+            <div className="lg:justify-self-end lg:pb-2">
+              <ButtonLink href="/blog" variant="outline" size="md" icon={<ArrowRight aria-hidden className="size-4" />}>
+                All guides
+              </ButtonLink>
+            </div>
+          </div>
+          <ul className="mt-12 grid gap-x-10 border-t border-line md:grid-cols-3">
+            {blogPosts.slice(0, 3).map((p) => (
+              <li key={p.slug} className="border-b border-line py-7 md:border-b-0">
+                <p className="text-sm font-bold text-brand">{categoryName(p.category)}</p>
+                <Link href={`/blog/${p.slug}`} className="mt-2 block font-display text-[1.25rem] font-extrabold leading-snug text-navy hover:text-brand">
+                  {p.title}
+                </Link>
+                <p className="mt-2 text-muted">{p.excerpt}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

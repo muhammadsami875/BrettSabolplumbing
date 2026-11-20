@@ -18,23 +18,27 @@ type PageMetaInput = {
   /** Set true to use the title exactly as written, without the brand suffix. */
   absoluteTitle?: boolean;
   noindex?: boolean;
+  /** Blog posts: Open Graph article dates and section. */
+  article?: { published: string; modified?: string; section: string };
 };
 
-export function pageMetadata({ title, description, path, absoluteTitle, noindex }: PageMetaInput): Metadata {
+export function pageMetadata({ title, description, path, absoluteTitle, noindex, article }: PageMetaInput): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${business.shortName}`;
+  const base = { locale: "en_US", url: path, siteName: business.shortName, title: fullTitle, description, images: [DEFAULT_OG] };
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
-    openGraph: {
-      type: "website",
-      locale: "en_US",
-      url: path,
-      siteName: business.shortName,
-      title: fullTitle,
-      description,
-      images: [DEFAULT_OG],
-    },
+    openGraph: article
+      ? {
+          ...base,
+          type: "article",
+          publishedTime: article.published,
+          modifiedTime: article.modified ?? article.published,
+          section: article.section,
+          authors: [business.name],
+        }
+      : { ...base, type: "website" },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,

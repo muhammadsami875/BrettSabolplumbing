@@ -7,7 +7,7 @@ import { faqSchema, serviceSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { PhotoFrame } from "@/components/sections/PhotoFrame";
-import { RelatedServices, ServiceRows } from "@/components/sections/Lists";
+import { RelatedServices, ServiceRows, SpokeLinks } from "@/components/sections/Lists";
 import { QuoteBlock } from "@/components/sections/QuoteBlock";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -216,6 +216,8 @@ export default function CommercialPage() {
           </div>
         </div>
       </section>
+
+      <SpokeLinks hub={PATH} title="Restaurants and food service" intro="Kitchens have their own plumbing demands: grease lines, busy restrooms, hot water in bursts and yearly backflow tests." />
 
       <CtaBand
         title="Keep your property running. Call a Master Plumber."

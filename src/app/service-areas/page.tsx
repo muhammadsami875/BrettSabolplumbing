@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { business, fullAddress, serviceAreas } from "@/content/business";
-import { serviceLinks } from "@/content/navigation";
+import { serviceLinks, townLinks } from "@/content/navigation";
 import { photos } from "@/content/photos";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
@@ -89,7 +89,38 @@ export default function ServiceAreasPage() {
         </div>
       </section>
 
-      <section aria-labelledby="areas-services" className="section-y">
+      <section aria-labelledby="areas-towns" className="section-y">
+        <div className="container-site">
+          <SectionHeading
+            id="areas-towns"
+            title="Town by town"
+            intro="Some towns have their own page, with the kinds of homes we see there, the problems that come up most and answers to local questions."
+          />
+          <div className="mt-12 grid gap-10 md:grid-cols-2">
+            {serviceAreas
+              .filter((a) => townLinks.some((t) => t.county === a.id))
+              .map((a) => (
+                <div key={a.id}>
+                  <h3 className="font-display text-lg font-extrabold text-navy">{a.name}</h3>
+                  <ul className="mt-4 grid grid-cols-2 gap-x-6 border-t border-line">
+                    {townLinks
+                      .filter((t) => t.county === a.id)
+                      .map((t) => (
+                        <li key={t.href} className="border-b border-line">
+                          <Link href={t.href} className="group flex min-h-12 items-center justify-between gap-3 font-semibold text-navy hover:text-brand">
+                            Plumber in {t.name}
+                            <ArrowRight aria-hidden className="size-4 shrink-0 text-brand transition-transform group-hover:translate-x-1" />
+                          </Link>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="areas-services" className="section-y border-t border-line">
         <div className="container-site grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <SectionHeading
             id="areas-services"

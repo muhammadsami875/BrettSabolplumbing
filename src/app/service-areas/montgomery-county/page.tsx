@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { photos } from "@/content/photos";
 import { pageMetadata } from "@/lib/seo";
@@ -9,6 +10,7 @@ import { CheckList, ServiceIndex } from "@/components/sections/Lists";
 import { MapEmbed } from "@/components/sections/MapEmbed";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { townHref } from "@/content/navigation";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const PATH = "/service-areas/montgomery-county";
@@ -135,7 +137,13 @@ export default function MontgomeryCountyPage() {
             <ul className="mt-10 grid grid-cols-2 gap-x-8 gap-y-2.5 sm:grid-cols-3">
               {towns.map((t) => (
                 <li key={t} className="border-b border-line pb-2.5 font-semibold text-navy">
-                  {t}
+                  {townHref(t) ? (
+                    <Link href={townHref(t)!} className="text-brand underline decoration-brand/35 underline-offset-4 hover:decoration-brand">
+                      {t}
+                    </Link>
+                  ) : (
+                    t
+                  )}
                 </li>
               ))}
             </ul>

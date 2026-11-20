@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { serviceLinks } from "@/content/navigation";
+import { serviceLinks, spokeLinks } from "@/content/navigation";
 
 /** Plain check list for short facts. */
 export function CheckList({ items, tone = "light", className = "" }: { items: string[]; tone?: "light" | "navy"; className?: string }) {
@@ -38,7 +38,11 @@ export function ServiceRows({ items, columns = 2, tone = "light" }: { items: Ser
  * lettering on the truck. Deliberately not a grid of icon cards.
  */
 export function ServiceIndex({ exclude }: { exclude?: string }) {
-  const items = serviceLinks.filter((s) => s.href !== exclude);
+  return <LinkIndex items={serviceLinks.filter((s) => s.href !== exclude)} />;
+}
+
+/** The same typographic index for any list of links (related pages, focused services). */
+export function LinkIndex({ items }: { items: { label: string; href: string; blurb?: string }[] }) {
   return (
     <ul className="grid gap-x-14 border-b border-line-strong md:grid-cols-2">
       {items.map((s) => (
@@ -51,11 +55,31 @@ export function ServiceIndex({ exclude }: { exclude?: string }) {
               {s.label}
             </span>
             <ArrowRight aria-hidden className="row-span-2 size-5 text-brand transition-transform duration-200 group-hover:translate-x-1" />
-            <span className="mt-1 text-[0.97rem] text-muted">{s.blurb}</span>
+            {s.blurb ? <span className="mt-1 text-[0.97rem] text-muted">{s.blurb}</span> : null}
           </Link>
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Focused service pages that belong to a main service page, shown on that hub. */
+export function SpokeLinks({ hub, title, intro }: { hub: string; title: string; intro: string }) {
+  const items = spokeLinks.filter((s) => s.hub === hub);
+  if (!items.length) return null;
+  const id = `spokes-${hub.slice(1)}`;
+  return (
+    <section aria-labelledby={id} className="section-y">
+      <div className="container-site grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div className="max-w-xl" data-reveal="rise">
+          <h2 id={id} className="text-h2 font-extrabold wide text-navy">
+            {title}
+          </h2>
+          <p className="text-lead mt-5 text-muted">{intro}</p>
+        </div>
+        <LinkIndex items={items} />
+      </div>
+    </section>
   );
 }
 

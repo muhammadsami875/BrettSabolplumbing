@@ -183,6 +183,75 @@
     text-decoration: underline;
   }
 
+  /* Blog article body: comfortable measure, clear rhythm between headings. */
+  .article {
+    /* Grid child: without min-width 0, a wide table would stretch the column. */
+    min-width: 0;
+    max-width: 68ch;
+    font-size: 1.09rem;
+    line-height: 1.75;
+    color: var(--color-ink);
+  }
+  .article > * + * {
+    margin-top: 1.15rem;
+  }
+  .article h2 {
+    margin-top: 3rem;
+    font-size: var(--text-h2);
+    line-height: 1.1;
+    font-weight: 800;
+    font-stretch: 112%;
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+  .article h3 {
+    margin-top: 2rem;
+    font-size: var(--text-h3);
+    font-weight: 700;
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+  .article p,
+  .article li {
+    color: #2f3744;
+  }
+  .article ul,
+  .article ol {
+    padding-left: 1.3rem;
+  }
+  .article ul {
+    list-style: disc;
+  }
+  .article ol {
+    list-style: decimal;
+  }
+  .article li + li {
+    margin-top: 0.5rem;
+  }
+  .article li::marker {
+    color: var(--color-brand);
+    font-weight: 700;
+  }
+  .article a {
+    color: var(--color-brand);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgb(52 92 171 / 0.35);
+  }
+  .article a:hover {
+    text-decoration-color: var(--color-brand);
+  }
+  .article strong {
+    color: var(--color-navy);
+  }
+  .article .not-prose {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+  .article .not-prose ul,
+  .article .not-prose ol {
+    list-style: none;
+    padding-left: 0;
+  }
+
   /* -----------------------------------------------------------------
      Vinyl lettering reveal: the signature moment. A brand-colored bar
      sweeps across each hero line and uncovers it, the way lettering
