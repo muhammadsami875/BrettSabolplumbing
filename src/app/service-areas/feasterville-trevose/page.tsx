@@ -14,6 +14,7 @@ import { LinkIndex } from "@/components/sections/Lists";
 import { MapEmbed } from "@/components/sections/MapEmbed";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
 import { QuoteBlock } from "@/components/sections/QuoteBlock";
+import { GuidesFor } from "@/components/blog/GuidesFor";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -217,6 +218,8 @@ export default function FeastervilleTrevosePage() {
           <FaqList items={faqs} />
         </div>
       </section>
+
+      <GuidesFor path={PATH} />
 
       <CtaBand
         title="Neighbors in Feasterville-Trevose, call the shop."

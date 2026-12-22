@@ -10,6 +10,7 @@ import { CallButton } from "@/components/ui/CallButton";
 import { PhotoFrame } from "@/components/sections/PhotoFrame";
 import { LinkIndex } from "@/components/sections/Lists";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
+import { GuidesFor } from "@/components/blog/GuidesFor";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FlowSteps } from "@/components/motion/PipeProgress";
@@ -164,6 +165,8 @@ export default function SouthamptonPage() {
           <FaqList items={faqs} />
         </div>
       </section>
+
+      <GuidesFor path={PATH} />
 
       <CtaBand
         title="Southampton neighbors, call the shop."

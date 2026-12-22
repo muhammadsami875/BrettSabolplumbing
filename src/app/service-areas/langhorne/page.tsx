@@ -11,6 +11,7 @@ import { PhotoFrame } from "@/components/sections/PhotoFrame";
 import { CheckList, LinkIndex } from "@/components/sections/Lists";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
 import { QuoteBlock } from "@/components/sections/QuoteBlock";
+import { GuidesFor } from "@/components/blog/GuidesFor";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -160,6 +161,8 @@ export default function LanghornePage() {
           <FaqList items={faqs} />
         </div>
       </section>
+
+      <GuidesFor path={PATH} />
 
       <CtaBand
         title="Old house, new problem? Call the shop."

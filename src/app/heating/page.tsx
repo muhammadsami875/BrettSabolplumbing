@@ -8,6 +8,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { PhotoFrame } from "@/components/sections/PhotoFrame";
 import { CheckList, RelatedServices, SpokeLinks } from "@/components/sections/Lists";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
+import { GuidesFor } from "@/components/blog/GuidesFor";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -199,6 +200,8 @@ export default function HeatingPage() {
       </section>
 
       <SpokeLinks hub={PATH} title="Heating help, problem by problem" intro="Each part of the heating side has its own page with the signs to watch for and how the repair works." />
+
+      <GuidesFor path={PATH} />
 
       <CtaBand
         title="No heat or no hot water? Call the shop."

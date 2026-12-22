@@ -11,6 +11,7 @@ import { CallButton } from "@/components/ui/CallButton";
 import { PhotoFrame } from "@/components/sections/PhotoFrame";
 import { LinkIndex } from "@/components/sections/Lists";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
+import { GuidesFor } from "@/components/blog/GuidesFor";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -216,6 +217,8 @@ export default function LeakDetectionPage() {
           <FaqList items={faqs} />
         </div>
       </section>
+
+      <GuidesFor path={PATH} />
 
       <CtaBand
         title="Think you have a hidden leak? Get it found."

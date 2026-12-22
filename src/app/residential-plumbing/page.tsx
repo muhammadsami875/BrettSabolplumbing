@@ -10,6 +10,7 @@ import { PhotoFrame } from "@/components/sections/PhotoFrame";
 import { CheckList, RelatedServices, ServiceRows, SpokeLinks } from "@/components/sections/Lists";
 import { QuoteBlock } from "@/components/sections/QuoteBlock";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
+import { GuidesFor } from "@/components/blog/GuidesFor";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -219,6 +220,8 @@ export default function ResidentialPlumbingPage() {
       </section>
 
       <SpokeLinks hub={PATH} title="Specific plumbing problems at home" intro="Emergencies, burst pipes, hidden leaks and toilets each have their own page with what to do first and how we fix it." />
+
+      <GuidesFor path={PATH} />
 
       <CtaBand
         title="Plumbing problem at home? Talk to a Master Plumber."

@@ -10,6 +10,7 @@ import { PhotoFrame } from "@/components/sections/PhotoFrame";
 import { RelatedServices, ServiceRows, SpokeLinks } from "@/components/sections/Lists";
 import { QuoteBlock } from "@/components/sections/QuoteBlock";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
+import { GuidesFor } from "@/components/blog/GuidesFor";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -223,6 +224,8 @@ export default function JetDrainCleaningPage() {
       </section>
 
       <SpokeLinks hub={PATH} title="When it is a single clogged drain" intro="Not every clog needs a jetter. Here is how we handle ordinary clogs in kitchens, bathrooms and floor drains." />
+
+      <GuidesFor path={PATH} />
 
       <CtaBand
         title="Same clog again? Get the line jetted."

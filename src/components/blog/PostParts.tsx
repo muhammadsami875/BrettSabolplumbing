@@ -8,9 +8,11 @@ import { business } from "@/content/business";
 import { photos } from "@/content/photos";
 import { blogPosts, categoryName, formatDate, type BlogPost } from "@/content/blog";
 import { pageMetadata } from "@/lib/seo";
-import { blogPostingSchema } from "@/lib/schema";
+import { blogPostingSchema, faqSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LinkIndex } from "@/components/sections/Lists";
+import { FaqList, type Faq } from "@/components/sections/FaqList";
+import { CtaBand } from "@/components/sections/CtaBand";
 
 export function postMetadata(post: BlogPost): Metadata {
   return pageMetadata({
@@ -48,6 +50,11 @@ export function PostMeta({ post, tone = "light" }: { post: BlogPost; tone?: "lig
         {categoryName(post.category)}
       </Link>
       <time dateTime={post.published}>{formatDate(post.published)}</time>
+      {post.updated ? (
+        <span>
+          Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+        </span>
+      ) : null}
       <span>{post.readMinutes} minute read</span>
       <span>
         By <span className={`font-semibold ${onNavy ? "text-white" : "text-ink"}`}>{business.shortName}</span>, led by Master Plumber Brett Sabol
@@ -92,7 +99,7 @@ export function PostAside({ toc }: { toc: { id: string; label: string }[] }) {
 /** Services that the post points readers to, then other posts in the same category. */
 export function PostRelated({ post, services }: { post: BlogPost; services: { label: string; href: string; blurb: string }[] }) {
   const more = blogPosts.filter((p) => p.slug !== post.slug && p.category === post.category);
-  const others = more.length ? more : blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const others = more.length ? more.slice(0, 4) : blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
   return (
     <section aria-labelledby="post-related" className="section-y bg-surface">
       <div className="container-site grid gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
@@ -133,5 +140,37 @@ export function PostRelated({ post, services }: { post: BlogPost; services: { la
         </div>
       </div>
     </section>
+  );
+}
+
+/** Closing matter every post needs: questions, call to action, related links and schema. */
+export function PostEnd({
+  post,
+  faqTitle,
+  faqs,
+  cta,
+  services,
+}: {
+  post: BlogPost;
+  faqTitle: string;
+  faqs: Faq[];
+  cta: { title: string; text: string };
+  services: { label: string; href: string; blurb: string }[];
+}) {
+  return (
+    <>
+      <section aria-labelledby="post-faq" className="border-t border-line">
+        <div className="container-site grid gap-12 py-14 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <h2 id="post-faq" className="text-h2 font-extrabold wide text-navy">
+            {faqTitle}
+          </h2>
+          <FaqList items={faqs} />
+        </div>
+      </section>
+      <CtaBand title={cta.title} text={cta.text} />
+      <PostRelated post={post} services={services} />
+      <PostSchema post={post} />
+      <JsonLd data={faqSchema(faqs)} />
+    </>
   );
 }

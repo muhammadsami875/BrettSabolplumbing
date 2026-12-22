@@ -12,6 +12,7 @@ import { CallButton } from "@/components/ui/CallButton";
 import { LinkIndex } from "@/components/sections/Lists";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
 import { QuoteBlock } from "@/components/sections/QuoteBlock";
+import { GuidesFor } from "@/components/blog/GuidesFor";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -197,6 +198,8 @@ export default function HuntingdonValleyPage() {
           <FaqList items={faqs} />
         </div>
       </section>
+
+      <GuidesFor path={PATH} />
 
       <CtaBand
         title="Huntingdon Valley, we are just across the line."

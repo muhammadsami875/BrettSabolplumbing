@@ -15,7 +15,7 @@ export const metadata = postMetadata(post);
 const toc = [
   { id: "parts", label: "The parts of a sewer connection" },
   { id: "suburbs", label: "Bucks and Montgomery County" },
-  { id: "philadelphia", label: "Philadelphia" },
+  { id: "philadelphia", label: "Philadelphia: under the street too" },
   { id: "yours-or-main", label: "Your lateral or the main?" },
   { id: "repair", label: "What a repair involves" },
   { id: "insurance", label: "What insurance usually covers" },
@@ -23,6 +23,10 @@ const toc = [
 ];
 
 const faqs: Faq[] = [
+  {
+    q: "What part of the sewer line is the city responsible for?",
+    a: "In Philadelphia, the main sewer that runs along the street. The pipe that connects your house to it is yours, including the section under the sidewalk and road. In the suburbs, ask your township or sewer authority, because the dividing line can be at the curb, the property line or the main.",
+  },
   {
     q: "How do I find out where my township's responsibility starts?",
     a: "Call your municipal sewer authority or public works department and ask where their responsibility ends on a residential lateral. Ask whether they have a record of your connection, such as a cleanout at the curb or the location of the tap on the main.",
@@ -104,8 +108,9 @@ export default function Post() {
             <div className="not-prose rounded-md border-l-4 border-brand bg-brand-50 p-6">
               <p className="font-display text-lg font-extrabold text-navy">The short answer</p>
               <p className="mt-2 text-ink">
-                In most of our area, the pipe that carries waste from your house to the public sewer, called the lateral, belongs to the property
-                owner. The main under the street belongs to the municipality. Where exactly one ends and the other begins depends on your town.
+                In Philadelphia, you are. The property owner is responsible for the sewer line from the house all the way to the city main, even
+                the part under the sidewalk and the street. In Bucks and Montgomery County it depends on the town: some stop your responsibility at
+                the curb or property line, others at the main. The main itself always belongs to the city, township or authority.
               </p>
             </div>
 
@@ -144,15 +149,34 @@ export default function Post() {
               curb, because that often marks the dividing line.
             </p>
 
-            <h2 id="philadelphia">Philadelphia</h2>
+            <h2 id="philadelphia">Philadelphia: yours all the way to the main, even under the street</h2>
             <p>
-              In Philadelphia, the Water Department generally treats the entire lateral as the property owner&apos;s responsibility, including the
-              section under the street up to the city main. That surprises a lot of homeowners, especially in rowhome blocks where laterals are long
-              and old.
+              The city is direct about this. Property owners are responsible for repairs between the house and the water main or sewer in the street,{" "}
+              <a href="https://www.phila.gov/2024-10-03-got-a-plumbing-defect-notice-heres-what-to-do/" target="_blank" rel="noopener noreferrer">
+                even when the broken pipe is under the sidewalk or roadway
+              </a>
+              . That surprises a lot of homeowners, especially on rowhome blocks where the pipe is as old as the house.
             </p>
+            <h3>What a Notice of Defect means</h3>
             <p>
-              The city has offered assistance programs for water and sewer line repairs over the years. Check with the Philadelphia Water Department
-              for what is available now and whether you qualify before the work starts.
+              If the Water Department finds a leak or a break on your side, it can send you a Notice of Defect. The notice says where the problem was
+              spotted, what you need to do and who to contact. It is not a fine by itself, but it does have a deadline. Call a plumber with the notice
+              in your hand, because the location on it saves time.
+            </p>
+            <h3>Help paying for it</h3>
+            <p>
+              The city&apos;s{" "}
+              <a href="https://water.phila.gov/help" target="_blank" rel="noopener noreferrer">
+                Homeowner&apos;s Emergency Loan Program
+              </a>
+              , known as HELP, lends money at zero interest for water and sewer line repairs, paid back over 60 months on the water bill. For a sewer
+              repair you generally need that Notice of Defect to qualify, and there are other conditions. Ask before the work starts, not after.
+            </p>
+            <h3>When the city is responsible</h3>
+            <p>
+              The city looks after the main sewer in the street and the storm drains. If the main is blocked or broken, that is a call to the Water
+              Department. If water comes into your basement only when it rains hard, there is a separate city program for that. Our guide on{" "}
+              <Link href="/blog/my-sewer-backs-up-when-it-rains">why a sewer backs up when it rains</Link> explains who qualifies.
             </p>
 
             <h2 id="yours-or-main">Is the problem in your lateral or the main?</h2>

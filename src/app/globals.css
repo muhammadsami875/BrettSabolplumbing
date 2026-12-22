@@ -246,10 +246,17 @@
     margin-top: 2rem;
     margin-bottom: 2rem;
   }
+  .article ul.not-prose,
+  .article ol.not-prose,
   .article .not-prose ul,
   .article .not-prose ol {
     list-style: none;
     padding-left: 0;
+  }
+  /* Custom boxes set their own text color (for example light text on navy). */
+  .article .not-prose p,
+  .article .not-prose li {
+    color: inherit;
   }
 
   /* -----------------------------------------------------------------

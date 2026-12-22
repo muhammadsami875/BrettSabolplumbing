@@ -15,6 +15,7 @@ export const metadata = postMetadata(post);
 
 const toc = [
   { id: "normal", label: "What normal pressure looks like" },
+  { id: "low", label: "If the gauge is low or zero" },
   { id: "clues", label: "Read the clues" },
   { id: "causes", label: "The five usual causes" },
   { id: "top-up", label: "Topping up pressure" },
@@ -87,6 +88,24 @@ export default function Post() {
               the evening. Write the numbers down. Then you will know what normal is for your house.
             </p>
 
+            <h2 id="low">If the gauge reads low, or zero</h2>
+            <p>
+              A gauge that sits below about 12 psi when the boiler is cold means there is not enough water in the system. You will often notice it
+              upstairs first, because low pressure cannot push water up to the top floor. At or near zero, many boilers refuse to start at all. That is
+              a safety feature, so do not try to work around it.
+            </p>
+            <p>Work through these in order before you add any water:</p>
+            <ol>
+              <li>Did someone bleed the radiators or drain part of the system recently? If so, it probably only needs topping up.</li>
+              <li>Look for water on the floor, damp around radiator valves and drips from the relief valve pipe.</li>
+              <li>Check that the valve on the cold water pipe feeding the boiler is open. It sometimes gets closed during other work.</li>
+              <li>Tap the gauge lightly. Old gauges stick. If it reads zero while the radiators are hot upstairs, suspect the gauge.</li>
+            </ol>
+            <p>
+              If the boiler is hot and the gauge is at zero, leave it alone. Turn it off, let it cool down fully and call. Putting cold water into a hot,
+              nearly empty boiler can crack it.
+            </p>
+
             <h2 id="clues">Read the clues around the boiler</h2>
             <div className="not-prose space-y-3">
               {clues.map((c) => (
@@ -154,7 +173,8 @@ export default function Post() {
             <p>
               Our <Link href="/boiler-repair">boiler repair</Link> page covers the parts that usually need replacing, and{" "}
               <Link href="/radiant-heating">radiant heating</Link> covers floor and slab systems. If the house has lost heat in freezing weather,
-              read the <Link href="/blog/how-to-prevent-frozen-pipes">frozen pipe guide</Link> while you wait for help.
+              read the <Link href="/blog/how-to-prevent-frozen-pipes">frozen pipe guide</Link> while you wait for help. To catch the next problem
+              early, see <Link href="/blog/boiler-service-visit-what-happens">what happens during a boiler service visit</Link>.
             </p>
           </div>
 

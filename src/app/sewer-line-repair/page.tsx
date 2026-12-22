@@ -10,6 +10,7 @@ import { PhotoFrame } from "@/components/sections/PhotoFrame";
 import { CheckList, RelatedServices, SpokeLinks } from "@/components/sections/Lists";
 import { QuoteBlock } from "@/components/sections/QuoteBlock";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
+import { GuidesFor } from "@/components/blog/GuidesFor";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -175,6 +176,8 @@ export default function SewerLineRepairPage() {
       </section>
 
       <SpokeLinks hub={PATH} title="Backups and the other buried line" intro="Sewage coming up a floor drain, or trouble with the water line that runs beside the sewer under your yard." />
+
+      <GuidesFor path={PATH} />
 
       <CtaBand
         title="Sewer backing up? Call before it gets worse."

@@ -11,6 +11,7 @@ import { CallButton } from "@/components/ui/CallButton";
 import { PhotoFrame } from "@/components/sections/PhotoFrame";
 import { CheckList, LinkIndex } from "@/components/sections/Lists";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
+import { GuidesFor } from "@/components/blog/GuidesFor";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -211,6 +212,8 @@ export default function RadiantHeatingPage() {
           <FaqList items={faqs} />
         </div>
       </section>
+
+      <GuidesFor path={PATH} />
 
       <CtaBand
         title="Cold floors where they should be warm?"

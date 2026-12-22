@@ -9,6 +9,7 @@ import { PhotoFrame } from "@/components/sections/PhotoFrame";
 import { CheckList, ServiceIndex } from "@/components/sections/Lists";
 import { MapEmbed } from "@/components/sections/MapEmbed";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
+import { GuidesFor } from "@/components/blog/GuidesFor";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { townHref } from "@/content/navigation";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -185,6 +186,8 @@ export default function MontgomeryCountyPage() {
           <FaqList items={faqs} />
         </div>
       </section>
+
+      <GuidesFor path={PATH} />
 
       <CtaBand
         title="No heat or no water pressure? Call a Master Plumber."

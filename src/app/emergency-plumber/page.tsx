@@ -11,6 +11,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { PhotoFrame } from "@/components/sections/PhotoFrame";
 import { FaqList, type Faq } from "@/components/sections/FaqList";
 import { QuoteBlock } from "@/components/sections/QuoteBlock";
+import { GuidesFor } from "@/components/blog/GuidesFor";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { LinkIndex } from "@/components/sections/Lists";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -319,6 +320,8 @@ export default function EmergencyPlumberPage() {
           <FaqList items={faqs} />
         </div>
       </section>
+
+      <GuidesFor path={PATH} />
 
       <CtaBand
         title="Water where it should not be? Call now."
